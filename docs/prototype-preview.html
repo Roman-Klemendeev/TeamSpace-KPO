@@ -1,0 +1,224 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>TeamSpace — просмотр прототипа</title>
+    <link rel="stylesheet" href="../src/frontend/app/globals.css" />
+  </head>
+  <body>
+    <main class="app-shell">
+      <header class="topbar">
+        <a class="brand" href="#top"
+          ><span class="brand-mark">T</span
+          ><span>Team<span class="brand-accent">Space</span></span></a
+        >
+        <nav class="main-nav">
+          <a class="nav-active" href="#feed">Лента</a><a href="#groups">Сообщества</a
+          ><a href="#profile">Мой профиль</a>
+        </nav>
+        <div class="top-user">
+          <span class="avatar avatar-small">ВЫ</span><span>Мой аккаунт</span>
+        </div>
+      </header>
+      <section class="hero" id="top">
+        <div class="hero-copy">
+          <p class="eyebrow">КОРПОРАТИВНАЯ СОЦИАЛЬНАЯ СЕТЬ</p>
+          <h1>Команда начинается<br /><span>с общения.</span></h1>
+          <p class="hero-description">
+            Делитесь идеями, находите единомышленников и следите за тем, что происходит в команде.
+          </p>
+          <a class="hero-link" href="#feed">Перейти к публикациям <span>↘</span></a>
+        </div>
+        <div class="hero-visual">
+          <div class="orbit orbit-one"></div>
+          <div class="orbit orbit-two"></div>
+          <div class="hero-bubble bubble-main">TS</div>
+          <div class="hero-bubble bubble-one">Идеи<br />вместе</div>
+          <div class="hero-bubble bubble-two">+12<br /><small>лайков</small></div>
+          <div class="hero-dot dot-one"></div>
+          <div class="hero-dot dot-two"></div>
+        </div>
+      </section>
+      <div class="workspace">
+        <section class="feed-column" id="feed">
+          <div class="section-title-row">
+            <div>
+              <p class="eyebrow">БУДЬТЕ В КУРСЕ</p>
+              <h2>Лента команды</h2>
+            </div>
+            <span class="live-indicator"><i></i>Локальный просмотр</span>
+          </div>
+          <form class="composer card" id="post-form">
+            <div class="composer-top">
+              <span class="avatar avatar-you">ВЫ</span>
+              <div>
+                <strong>Поделитесь новостью</strong
+                ><span>Что нового произошло в вашей работе?</span>
+              </div>
+            </div>
+            <label class="sr-only" for="post-text">Текст публикации</label
+            ><textarea
+              id="post-text"
+              maxlength="500"
+              placeholder="Напишите сообщение для команды..."
+            ></textarea>
+            <div class="composer-bottom">
+              <span id="char-count">0/500 символов</span
+              ><button class="primary-button" type="submit">Опубликовать ↗</button>
+            </div>
+            <p class="form-message" id="form-message" role="status"></p>
+          </form>
+          <div class="posts-list" id="posts-list">
+            <article class="post-card card">
+              <div class="post-head">
+                <span class="avatar">АС</span>
+                <div class="post-author">
+                  <strong>Анна Смирнова</strong><span>Frontend-разработчик</span>
+                </div>
+                <time>Сегодня, 10:30</time>
+              </div>
+              <p class="post-text">
+                Завершила первый экран личного кабинета. Подготовила адаптивную версию и буду рада
+                обратной связи команды.
+              </p>
+              <div class="post-footer">
+                <button class="like-button" type="button"><span>♡</span> 12 отметок</button
+                ><span class="post-meta">Публикация команды</span>
+              </div>
+            </article>
+            <article class="post-card card">
+              <div class="post-head">
+                <span class="avatar">ИП</span>
+                <div class="post-author">
+                  <strong>Илья Петров</strong><span>Системный аналитик</span>
+                </div>
+                <time>Вчера, 16:45</time>
+              </div>
+              <p class="post-text">
+                Опубликовал черновик модели данных для корпоративной социальной сети. Посмотрите,
+                пожалуйста, раздел с группами по интересам.
+              </p>
+              <div class="post-footer">
+                <button class="like-button liked" type="button" aria-pressed="true">
+                  <span>♥</span> 8 отметок</button
+                ><span class="post-meta">Публикация команды</span>
+              </div>
+            </article>
+          </div>
+        </section>
+        <aside class="sidebar">
+          <section class="profile-card card" id="profile">
+            <div class="profile-cover"><span>TEAM MEMBER</span></div>
+            <div class="profile-main">
+              <span class="avatar profile-avatar">ВЫ</span>
+              <h3>Участник команды</h3>
+              <p>Профиль демонстрационного пользователя</p>
+              <div class="profile-stats">
+                <div><strong>1</strong><span>уровень</span></div>
+                <div><strong>120</strong><span>опыта</span></div>
+                <div><strong>2</strong><span>группы</span></div>
+              </div>
+              <div class="experience-label"><span>Прогресс уровня</span><b>120 / 200 XP</b></div>
+              <div class="progress-track"><span></span></div>
+            </div>
+          </section>
+          <section class="groups-card card" id="groups">
+            <div class="side-title">
+              <div>
+                <p class="eyebrow">ВАШИ ИНТЕРЕСЫ</p>
+                <h3>Сообщества</h3>
+              </div>
+              <span class="count-badge">3</span>
+            </div>
+            <div class="groups-list">
+              <div class="group-item">
+                <div class="group-icon group-color-1">⌘</div>
+                <div class="group-info">
+                  <strong>Frontend-разработка</strong><span>24 участников</span
+                  ><small>Обсуждение интерфейсов, React и TypeScript</small>
+                </div>
+                <button class="join-button joined" type="button">✓</button>
+              </div>
+              <div class="group-item">
+                <div class="group-icon group-color-2">◈</div>
+                <div class="group-info">
+                  <strong>Общие новости</strong><span>58 участников</span
+                  ><small>Новости команды и объявления</small>
+                </div>
+                <button class="join-button joined" type="button">✓</button>
+              </div>
+              <div class="group-item">
+                <div class="group-icon group-color-3">✳</div>
+                <div class="group-info">
+                  <strong>Обмен опытом</strong><span>16 участников</span
+                  ><small>Полезные материалы и профессиональные советы</small>
+                </div>
+                <button class="join-button" type="button">+</button>
+              </div>
+            </div>
+            <p class="groups-hint">
+              Нажмите «+», чтобы вступить в сообщество, или «✓», чтобы выйти.
+            </p>
+          </section>
+          <div class="prototype-note">
+            <span>i</span>
+            <p>
+              <strong>Прототип v0.2</strong><br />Данные этого файла используются для
+              ознакомительного просмотра интерфейса.
+            </p>
+          </div>
+        </aside>
+      </div>
+      <footer class="footer">
+        <span>TeamSpace © 2026</span
+        ><span>Учебный проект · Конструирование программного обеспечения</span>
+      </footer>
+    </main>
+    <script>
+      const textarea = document.getElementById('post-text');
+      const count = document.getElementById('char-count');
+      const message = document.getElementById('form-message');
+      textarea.addEventListener(
+        'input',
+        () => (count.textContent = `${textarea.value.length}/500 символов`)
+      );
+      document.getElementById('post-form').addEventListener('submit', (event) => {
+        event.preventDefault();
+        const text = textarea.value.trim();
+        if (text.length < 3) {
+          message.textContent = 'Введите не менее 3 символов.';
+          return;
+        }
+        const card = document.createElement('article');
+        card.className = 'post-card card';
+        card.innerHTML = `<div class="post-head"><span class="avatar">ВЫ</span><div class="post-author"><strong>Вы</strong><span>Участник команды</span></div><time>Только что</time></div><p class="post-text"></p><div class="post-footer"><button class="like-button" type="button"><span>♡</span> 0 отметок</button><span class="post-meta">Публикация команды</span></div>`;
+        card.querySelector('.post-text').textContent = text;
+        card.querySelector('button').addEventListener('click', toggleLike);
+        document.getElementById('posts-list').prepend(card);
+        textarea.value = '';
+        count.textContent = '0/500 символов';
+        message.textContent = 'Публикация добавлена в локальный просмотр.';
+      });
+      function toggleLike() {
+        const b = this;
+        const active = b.classList.toggle('liked');
+        b.setAttribute('aria-pressed', String(active));
+        const n = Number(b.textContent.match(/\d+/)?.[0] || 0) + (active ? 1 : -1);
+        b.innerHTML = `<span>${active ? '♥' : '♡'}</span> ${n} ${n === 1 ? 'отметка' : 'отметок'}`;
+      }
+      document
+        .querySelectorAll('.like-button')
+        .forEach((b) => b.addEventListener('click', toggleLike));
+      document.querySelectorAll('.join-button').forEach((b) =>
+        b.addEventListener('click', () => {
+          const active = b.classList.toggle('joined');
+          b.textContent = active ? '✓' : '+';
+          const count = b.closest('.group-item').querySelector('.group-info span');
+          const n = Number(count.textContent.match(/\d+/)?.[0] || 0) + (active ? 1 : -1);
+          count.textContent = `${n} участников`;
+        })
+      );
+    </script>
+  </body>
+</html>
