@@ -2,6 +2,7 @@ import express, { Request, Response } from 'express';
 import cors from 'cors';
 import swaggerUi from 'swagger-ui-express';
 import { openApiDocument } from './openapi';
+import { validatePostText } from './domain/post-validation';
 
 interface Post {
   id: string;
@@ -70,13 +71,13 @@ const initialGroups: InterestGroup[] = [
   },
 ];
 
-let posts: Post[] = [...initialPosts];
-let groups: InterestGroup[] = [...initialGroups];
+let posts: Post[] = initialPosts.map((post) => ({ ...post }));
+let groups: InterestGroup[] = initialGroups.map((group) => ({ ...group }));
 let nextPostId = 3;
 
 export function resetDemoData(): void {
-  posts = [...initialPosts];
-  groups = [...initialGroups];
+  posts = initialPosts.map((post) => ({ ...post }));
+  groups = initialGroups.map((group) => ({ ...group }));
   nextPostId = 3;
 }
 
@@ -106,12 +107,10 @@ app.get('/api/posts', (_request: Request, response: Response) => {
 });
 
 app.post('/api/posts', (request: Request, response: Response) => {
-  const text = typeof request.body?.text === 'string' ? request.body.text.trim() : '';
+  const validation = validatePostText(request.body?.text);
 
-  if (text.length < 3 || text.length > 500) {
-    response.status(400).json({
-      message: 'Текст публикации должен содержать от 3 до 500 символов.',
-    });
+  if (!validation.valid) {
+    response.status(400).json({ message: validation.message });
     return;
   }
 
@@ -120,7 +119,7 @@ app.post('/api/posts', (request: Request, response: Response) => {
     author: 'Вы',
     role: 'Участник команды',
     time: 'Только что',
-    text,
+    text: validation.text,
     likesCount: 0,
     likedByMe: false,
   };

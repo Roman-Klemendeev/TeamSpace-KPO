@@ -70,4 +70,33 @@ describe('TeamSpace prototype API', () => {
     const response = await request(app).post('/api/groups/missing/join');
     expect(response.status).toBe(404);
   });
+
+  it('rejects a post longer than 500 characters', async () => {
+    const response = await request(app).post('/api/posts').send({ text: 'x'.repeat(501) });
+    expect(response.status).toBe(400);
+  });
+
+  it('allows removing a like and restores the original counter', async () => {
+    const first = await request(app).post('/api/posts/post-1/like');
+    expect(first.status).toBe(200);
+    expect(first.body.likedByMe).toBe(true);
+    expect(first.body.likesCount).toBe(13);
+
+    const second = await request(app).post('/api/posts/post-1/like');
+    expect(second.status).toBe(200);
+    expect(second.body.likedByMe).toBe(false);
+    expect(second.body.likesCount).toBe(12);
+  });
+
+  it('allows leaving a group after joining it', async () => {
+    const joined = await request(app).post('/api/groups/group-3/join');
+    expect(joined.status).toBe(200);
+    expect(joined.body.joined).toBe(true);
+    expect(joined.body.membersCount).toBe(17);
+
+    const left = await request(app).post('/api/groups/group-3/join');
+    expect(left.status).toBe(200);
+    expect(left.body.joined).toBe(false);
+    expect(left.body.membersCount).toBe(16);
+  });
 });

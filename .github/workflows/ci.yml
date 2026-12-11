@@ -29,7 +29,7 @@ jobs:
         run: npx commitlint --from "${{ github.event.pull_request.base.sha }}" --to "${{ github.event.pull_request.head.sha }}" --verbose
 
   lint:
-    name: lint
+    name: lint and type checks
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v7
@@ -49,7 +49,7 @@ jobs:
           if-no-files-found: warn
 
   test:
-    name: test
+    name: unit and integration tests
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v7
@@ -58,20 +58,45 @@ jobs:
           node-version: 24
           cache: npm
       - run: npm ci
-      - run: npm run test:coverage
+      - name: Run Jest tests and collect coverage
+        run: npm run test:coverage
       - uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: test-reports
+          name: jest-test-reports
           path: |
             coverage/
             test-results.json
           if-no-files-found: warn
 
-  build:
-    name: build
+  e2e:
+    name: browser end-to-end tests
     runs-on: ubuntu-latest
-    needs: [lint, test, commitlint]
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+      - name: Install Playwright Chromium
+        run: npx playwright install --with-deps chromium
+      - name: Run browser tests
+        run: npm run test:e2e
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: playwright-test-reports
+          path: |
+            playwright-report/
+            reports/
+            test-results/
+          if-no-files-found: warn
+
+  build:
+    name: production build
+    runs-on: ubuntu-latest
+    needs: [lint, test, e2e, commitlint]
     steps:
       - uses: actions/checkout@v7
       - uses: actions/setup-node@v7
@@ -89,7 +114,7 @@ jobs:
           if-no-files-found: error
 
   metrics:
-    name: metrics
+    name: quality metrics
     runs-on: ubuntu-latest
     needs: [lint, test]
     if: always() && needs.lint.result == 'success' && needs.test.result == 'success'
@@ -107,7 +132,7 @@ jobs:
           name: eslint-report
       - uses: actions/download-artifact@v4
         with:
-          name: test-reports
+          name: jest-test-reports
       - name: Start metrics timer
         id: timer
         run: echo "started_at=$(date +%s)" >> "$GITHUB_OUTPUT"

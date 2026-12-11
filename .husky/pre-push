@@ -1,0 +1,17 @@
+branch="$(git symbolic-ref --short HEAD 2>/dev/null || true)"
+
+if [ -z "$branch" ]; then
+  exit 0
+fi
+
+if [ "$branch" = "main" ]; then
+  echo "Нельзя пушить напрямую в main. Создай ветку feature/... или fix/..."
+  exit 1
+fi
+
+if ! echo "$branch" | grep -Eq '^(feature|fix|docs|chore|refactor|test)/[a-z0-9._-]+$'; then
+  echo "Неверное имя ветки: $branch"
+  echo "Разрешено: feature/<name>, fix/<name>, docs/<name>, chore/<name>, refactor/<name>, test/<name>"
+  exit 1
+fi
+    
