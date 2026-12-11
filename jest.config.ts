@@ -7,7 +7,7 @@ const config: Config = {
   testMatch: ['<rootDir>/tests/**/*.test.ts'],
   collectCoverageFrom: ['src/backend/src/**/*.ts', 'src/shared/**/*.ts'],
   coverageDirectory: 'coverage',
-  coverageReporters: ['text', 'json-summary', 'lcov'],
+  coverageReporters: ['text', 'text-summary', 'json-summary', 'lcov', 'html'],
 };
 
 export default config;

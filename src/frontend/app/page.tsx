@@ -77,9 +77,11 @@ export default function HomePage() {
   const [isSending, setIsSending] = useState(false);
   const [apiOnline, setApiOnline] = useState(false);
   const [message, setMessage] = useState('');
+  const [isHydrated, setIsHydrated] = useState(false);
 
   useEffect(() => {
     let active = true;
+    setIsHydrated(true);
     Promise.all([requestJson<Post[]>('/posts'), requestJson<InterestGroup[]>('/groups')])
       .then(([loadedPosts, loadedGroups]) => {
         if (active) {
@@ -167,7 +169,11 @@ export default function HomePage() {
   }
 
   return (
-    <main className="app-shell">
+    <main
+      className="app-shell"
+      data-testid="teamspace-app"
+      data-hydrated={isHydrated ? 'true' : 'false'}
+    >
       <header className="topbar">
         <a className="brand" href="#top" aria-label="TeamSpace — на главную">
           <span className="brand-mark">T</span>
