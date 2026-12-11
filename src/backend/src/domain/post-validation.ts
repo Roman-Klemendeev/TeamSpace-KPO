@@ -1,6 +1,4 @@
-export type PostTextValidation =
-  | { valid: true; text: string }
-  | { valid: false; message: string };
+export type PostTextValidation = { valid: true; text: string } | { valid: false; message: string };
 
 export const MIN_POST_LENGTH = 3;
 export const MAX_POST_LENGTH = 500;

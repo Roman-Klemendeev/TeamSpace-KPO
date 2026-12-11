@@ -169,12 +169,15 @@ export default function HomePage() {
   }
 
   return (
-    <main className="app-shell"   data-testid="teamspace-app"
-                data-hydrated={isHydrated ? 'true' : 'false'}>
+    <main
+      className="app-shell"
+      data-testid="teamspace-app"
+      data-hydrated={isHydrated ? 'true' : 'false'}
+    >
       <header className="topbar">
         <a className="brand" href="#top" aria-label="TeamSpace — на главную">
           <span className="brand-mark">T</span>
-          <span>  
+          <span>
             Team<span className="brand-accent">Space</span>
           </span>
         </a>

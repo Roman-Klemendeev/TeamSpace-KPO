@@ -4,17 +4,12 @@ test.beforeEach(async ({ page }) => {
   await page.goto('/');
 
   // Ждём завершения клиентской гидратации React.
-  await expect(page.getByTestId('teamspace-app')).toHaveAttribute(
-    'data-hydrated',
-    'true',
-    { timeout: 15000 }
-  );
+  await expect(page.getByTestId('teamspace-app')).toHaveAttribute('data-hydrated', 'true', {
+    timeout: 15000,
+  });
 
   // Проверяем, что frontend действительно подключился к backend.
-  await expect(page.locator('.live-indicator')).toHaveText(
-    'API подключено',
-    { timeout: 15000 }
-  );
+  await expect(page.locator('.live-indicator')).toHaveText('API подключено', { timeout: 15000 });
 });
 
 test('opens the main page, navigation, profile, feed and communities', async ({ page }) => {
@@ -74,10 +69,9 @@ test('joins a community and then leaves it', async ({ page }) => {
   expect(initialLabel).not.toBeNull();
   await groupButton.click();
 
-  const switchedLabel =
-    initialLabel!.startsWith('Вступить')
-      ? 'Покинуть группу Обмен опытом'
-      : 'Вступить в группу Обмен опытом';
+  const switchedLabel = initialLabel!.startsWith('Вступить')
+    ? 'Покинуть группу Обмен опытом'
+    : 'Вступить в группу Обмен опытом';
 
   await expect(groupButton).toHaveAttribute('aria-label', switchedLabel);
   await groupButton.click();

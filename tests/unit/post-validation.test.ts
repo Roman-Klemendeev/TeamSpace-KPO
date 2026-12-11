@@ -32,10 +32,7 @@ describe('validatePostText', () => {
     expect(validatePostText('a'.repeat(MAX_POST_LENGTH + 1)).valid).toBe(false);
   });
 
-  it.each([undefined, null, 42, {}, ['text']])(
-    'rejects a non-string value: %p',
-    (value) => {
-      expect(validatePostText(value).valid).toBe(false);
-    }
-  );
+  it.each([undefined, null, 42, {}, ['text']])('rejects a non-string value: %p', (value) => {
+    expect(validatePostText(value).valid).toBe(false);
+  });
 });

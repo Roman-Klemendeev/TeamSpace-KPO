@@ -72,7 +72,9 @@ describe('TeamSpace prototype API', () => {
   });
 
   it('rejects a post longer than 500 characters', async () => {
-    const response = await request(app).post('/api/posts').send({ text: 'x'.repeat(501) });
+    const response = await request(app)
+      .post('/api/posts')
+      .send({ text: 'x'.repeat(501) });
     expect(response.status).toBe(400);
   });
 
