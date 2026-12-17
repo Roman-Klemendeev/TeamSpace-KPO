@@ -10,19 +10,24 @@
   "scripts": {
     "dev": "concurrently \"npm run dev --workspace frontend\" \"npm run dev --workspace backend\"",
     "build": "npm run build --workspace frontend && npm run build --workspace backend",
-    "lint": "eslint \"src/**/*.{ts,tsx}\" \"tests/**/*.ts\"",
-    "lint:report": "eslint \"src/**/*.{ts,tsx}\" \"tests/**/*.ts\" --format json --output-file eslint-report.json",
+    "lint": "eslint \"src/**/*.{ts,tsx}\" \"tests/**/*.ts\" \"playwright.config.ts\"",
+    "lint:report": "eslint \"src/**/*.{ts,tsx}\" \"tests/**/*.ts\" \"playwright.config.ts\" --format json --output-file eslint-report.json",
     "format": "prettier --write .",
     "format:check": "prettier --check .",
     "typecheck": "tsc --noEmit -p tsconfig.json && npm run typecheck --workspace backend && npm run typecheck --workspace frontend",
     "test": "jest",
     "test:coverage": "jest --coverage --json --outputFile=test-results.json",
     "metrics": "node scripts/collect-metrics.mjs",
-    "prepare": "husky"
+    "prepare": "husky",
+    "test:unit": "jest tests/unit",
+    "test:integration": "jest tests/integration",
+    "test:e2e": "node scripts/prepare-reports.mjs && playwright test",
+    "test:all": "npm run test:coverage && npm run test:e2e"
   },
   "devDependencies": {
     "@commitlint/cli": "^19.8.1",
     "@commitlint/config-conventional": "^19.8.1",
+    "@playwright/test": "^1.65.2",
     "@types/jest": "^29.5.14",
     "@types/node": "^22.13.10",
     "@types/supertest": "^6.0.2",
